@@ -8,12 +8,12 @@ import { usercollection } from "../model/user_model.js";
 
 export const signup = async (req, res) => {
   try {
-    const { email, password, role } = req.body;
+    const { email, password, name, role } = req.body;
 
-    if (!email || !password) {
+    if (!email || !password || !name) {
       return res.status(400).json({
         status: false,
-        message: "Email and password required"
+        message: "Email, password and name are required"
       });
     }
 
@@ -25,13 +25,16 @@ export const signup = async (req, res) => {
       });
     }
 
-    const hashed = await bcrypt.hash(password, 12);
-
+    // Create user - password will be hashed by pre-save middleware in user_model.js
     const user = await usercollection.create({
       email,
-      role: role || "user"   // 👈 important
+      name,
+      password, // Pass plain password - pre-save middleware will hash it
+      role: role || "user"
     });
 
+    // Also create auth entry with hashed password
+    const hashed = await bcrypt.hash(password, 12);
     await authcollection.create({
       email,
       password: hashed,
@@ -44,6 +47,7 @@ export const signup = async (req, res) => {
     });
 
   } catch (err) {
+    console.error('Signup error:', err);
     return res.status(500).json({
       status: false,
       message: "Signup failed"

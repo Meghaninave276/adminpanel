@@ -56,7 +56,7 @@ export default function Signin() {
         if (userRes.data.user.role === "admin") {
          navigate("/admin/dashboard");
         } else {
-          navigate("/home");
+          navigate("/");
         }
       } else {
         alert(res.data.message);

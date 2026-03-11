@@ -8,11 +8,12 @@ export default function Signup() {
   const [form, setForm] = useState({
     email: "",
     password: "",
+    name: "",
     role: "user"
   });
 
   const handleSignup = async () => {
-    if (!form.email || !form.password) {
+    if (!form.email || !form.password || !form.name) {
       alert("All fields required");
       return;
     }
@@ -33,6 +34,16 @@ export default function Signup() {
   return (
     <div className="max-w-md mx-auto mt-10 p-6 border rounded shadow">
       <h2 className="text-2xl mb-4 text-center">Signup</h2>
+
+      <input
+        type="text"
+        placeholder="Name"
+        value={form.name}
+        onChange={(e) =>
+          setForm({ ...form, name: e.target.value })
+        }
+        className="w-full mb-3 p-2 border rounded"
+      />
 
       <input
         type="email"

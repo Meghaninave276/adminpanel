@@ -1,7 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react({
+    future: {
+      v7_startTransition: true,
+      v7_relativeSplatPath: true,
+    },
+  })],
+  server: {
+    port: 5173,
+  },
 })
+

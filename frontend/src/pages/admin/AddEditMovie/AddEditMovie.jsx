@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import api from "../../../api/api";
 import { useNavigate, useParams } from "react-router-dom";
-import AdminSidebar from "../../../components/AdminSidebar";
+import AdminSidebar from "../../../components/AdminSidebar/AdminSidebar";
 
 export default function AddEditMovie() {
   const navigate = useNavigate();

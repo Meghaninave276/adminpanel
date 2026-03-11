@@ -12,8 +12,21 @@ export const deleteUser = async (id) => {
   return res.data;
 };
 
-// Get dashboard stats
+// Get dashboard stats - the response is nested in data.data
 export const getDashboardStats = async () => {
   const res = await api.get("/dashboard/stats");
-  return res.data;
+  // Return the overview data directly for easier access
+  const data = res.data;
+  if (data.status && data.data) {
+    return {
+      status: true,
+      totalUsers: data.data.overview?.totalUsers || 0,
+      totalMovies: data.data.overview?.totalMovies || 0,
+      totalReviews: data.data.overview?.totalReviews || 0,
+      activeUsers: data.data.overview?.activeUsersLast30Days || 0,
+      mostRated: data.data.topRatedMovies?.[0] || null,
+      ...data.data.overview
+    };
+  }
+  return { status: false, totalUsers: 0, totalMovies: 0, activeUsers: 0 };
 };

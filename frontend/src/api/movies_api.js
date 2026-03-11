@@ -35,3 +35,9 @@ export const toggleFavorite = async (id) => {
   const res = await api.post(`/movies/${id}/favorite`);
   return res.data;
 };
+
+// Get user's favorite movies
+export const getFavorites = async () => {
+  const res = await api.get("/movies/favorites");
+  return res.data;
+};

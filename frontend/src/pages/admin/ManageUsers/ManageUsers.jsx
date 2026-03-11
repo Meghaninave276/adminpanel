@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import AdminSidebar from "../../../components/AdminSidebar";
-import { getUsers, deleteUser } from "../../../api/adminApi";
+import AdminSidebar from "../../../components/AdminSidebar/AdminSidebar";
+import { getUsers, deleteUser } from "../../../api/admin_api";
+
 
 export default function ManageUsers() {
   const [users, setUsers] = useState([]);

@@ -1,5 +1,6 @@
-// App.jsx
 import { Routes, Route, Navigate } from "react-router-dom";
+import "./App.css";
+import "./index.css";
 
 // Pages
 import Signin from "./pages/Signin/Signin";
@@ -10,12 +11,16 @@ import Verifyforgetpass from "./pages/Verifyforgetpass/Verifyforgetpass";
 import Changepass from "./pages/Changepass/Changepass";
 
 // User Pages
-import Home from "./pages/user/Home/Home";
+import Home from "./pages/Home/Home";
 import Profile from "./pages/Profile/Profile";
+import MovieDetails from "./pages/user/MovieDetails/MovieDetails";
+import Favorites from "./pages/user/Favorites/Favorites";
 
 // Admin Pages
-import Addemp from "./pages/Addemp/Addemp";
-import Editemp from "./pages/Editemp/Editemp";
+import AdminDashboard from "./pages/admin/AdminDashboard/AdminDashboard";
+import AddEditMovie from "./pages/admin/AddEditMovie/AddEditMovie";
+import ManageUsers from "./pages/admin/ManageUsers/ManageUsers";
+import ManageGenres from "./pages/admin/ManageGenres/ManageGenres";
 
 // Route Guards
 import ProtectedRoute from "./routes/ProtectedRoute";
@@ -25,22 +30,16 @@ function App() {
   return (
     <Routes>
       {/* Public Routes */}
+      <Route path="/" element={<Home />} />
       <Route path="/signin" element={<Signin />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/vo" element={<Verifyotp />} />
       <Route path="/fp" element={<Forgetpass />} />
       <Route path="/vfp" element={<Verifyforgetpass />} />
+      <Route path="/movies" element={<Home />} />
+      <Route path="/movie/:id" element={<MovieDetails />} />
 
       {/* Protected User Routes */}
-      <Route
-        path="/home"
-        element={
-          <ProtectedRoute>
-            <Home />
-          </ProtectedRoute>
-        }
-      />
-
       <Route
         path="/profile"
         element={
@@ -59,29 +58,66 @@ function App() {
         }
       />
 
+      <Route
+        path="/favorites"
+        element={
+          <ProtectedRoute>
+            <Favorites />
+          </ProtectedRoute>
+        }
+      />
+
       {/* Admin Routes */}
       <Route
-        path="/addemp"
+        path="/admin/dashboard"
         element={
           <AdminRoute>
-            <Addemp />
+            <AdminDashboard />
           </AdminRoute>
         }
       />
 
       <Route
-        path="/editemp"
+        path="/admin/add-movie"
         element={
           <AdminRoute>
-            <Editemp />
+            <AddEditMovie />
+          </AdminRoute>
+        }
+      />
+
+      <Route
+        path="/admin/edit-movie/:id"
+        element={
+          <AdminRoute>
+            <AddEditMovie />
+          </AdminRoute>
+        }
+      />
+
+      <Route
+        path="/admin/manage-users"
+        element={
+          <AdminRoute>
+            <ManageUsers />
+          </AdminRoute>
+        }
+      />
+
+      <Route
+        path="/admin/manage-genres"
+        element={
+          <AdminRoute>
+            <ManageGenres />
           </AdminRoute>
         }
       />
 
       {/* Default */}
-      <Route path="/" element={<Navigate to="/home" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
 
 export default App;
+

@@ -18,7 +18,7 @@ export default function Home() {
     try {
       setLoading(true);
       const res = await getMovies();
-      setMovies(res?.data?.movies || []);
+      setMovies(res?.data || res?.data?.data || []);
     } catch (err) {
       console.error(err);
       setMovies([]);

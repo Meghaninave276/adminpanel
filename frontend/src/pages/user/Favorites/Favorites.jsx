@@ -17,7 +17,7 @@ export default function Favorites() {
     setLoading(true);
     try {
       const res = await getFavorites();
-      setFavorites(res.data.favorites);
+      setFavorites(res.data || res.data?.data || []);
     } catch (err) {
       console.log(err);
     }

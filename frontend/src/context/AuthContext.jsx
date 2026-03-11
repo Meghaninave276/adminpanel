@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect } from "react";
+import React, { createContext, useState, useEffect, useContext } from "react";
 import api from "../api/api";
 
 export const AuthContext = createContext();
@@ -16,13 +16,20 @@ export const AuthProvider = ({ children }) => {
           setUser(res.data.user);
         }
       } catch (err) {
+        // Silently handle error - user is not logged in
         setUser(null);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchUser();
+    // Only try to fetch user if there's a token
+    const token = localStorage.getItem("token");
+    if (token) {
+      fetchUser();
+    } else {
+      setLoading(false);
+    }
   }, []);
 
   const login = (userData) => {
@@ -30,7 +37,13 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
-    await api.get("/auth/logout");
+    try {
+      await api.get("/auth/logout");
+    } catch (err) {
+      // Ignore logout errors
+    }
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
     setUser(null);
   };
 
@@ -39,4 +52,12 @@ export const AuthProvider = ({ children }) => {
       {!loading && children}
     </AuthContext.Provider>
   );
+};
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+  return context;
 };
